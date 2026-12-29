@@ -1,0 +1,15 @@
+override = "mipc28x6"
+
+[[control]]
+tag = "LBL_TK_TEXT"
+kind = "label"
+left = 365
+top = 330
+width = 200
+height = 18
+font = "font.small"
+align = "centre middle"
+text_color = "color.telekinesis.blue"
+bind_text = "mod:force-telekinesis:text"
+bind_color = "mod:force-telekinesis:color"
+bind_visible = "mod:force-telekinesis:visible"
