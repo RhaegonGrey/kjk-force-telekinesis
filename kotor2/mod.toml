@@ -1,0 +1,71 @@
+[mod]
+id = "force-telekinesis-tsl"
+name = "Force Telekinesis (KOTOR 2)"
+version = "0.3.1"
+game = "tsl"
+engine_api = "0.3"
+description = "Adds the Force power Telekinesis in three ranks. Lift up to three enemies, carry them in front of you and attack to throw them. The more health the enemy has left, the less likely the grip is to work."
+authors = []
+repository = "https://github.com/RhaegonGrey/kjk-force-telekinesis"
+redistributable = false
+
+[capabilities]
+records = true
+assets = true
+wasm = true
+inputs = true
+components = true
+ui = true
+view_wasm = true
+
+# The mod's view module sends these three by itself. They need no keys.
+[inputs.tk_grab]
+name = "Telekinesis: grip (automatic, leave unbound)"
+kind = "action"
+tag = 1
+
+[inputs.tk_impact]
+name = "Telekinesis: impact (automatic, leave unbound)"
+kind = "action"
+tag = 2
+
+[inputs.tk_aim]
+name = "Telekinesis: aim (automatic, leave unbound)"
+kind = "action"
+tag = 3
+
+[settings.grip_strength]
+kind = "int"
+default = 100
+label = "Telekinesis strength (%)"
+description = "How strong the telekinetic grip is. Higher values make healthy enemies easier to lift."
+sim_relevant = true
+
+# One row for the Jedi who lifts and one for the character in the air.
+[components.tk]
+size = 32
+sync = "all_peers"
+
+[wasm]
+module = "force_telekinesis.wasm"
+rows = [
+    "spells.FORCE_POWER_FORCE_PUSH",
+    "spells.FORCE_POWER_FORCE_WHIRLWIND",
+    "spells.FORCE_POWER_FORCE_WAVE",
+    "spells.FORCE_POWER_REGENERATION_XXX",
+    "spells.FORCE_POWER_REGNERATION_ADVANCED_XXX",
+    "spells.FORCE_POWER_TELEKINESIS_MASTER",
+]
+
+[wasm.hooks]
+kjk_on_damage = 0
+kjk_on_action = 0
+kjk_component_tick = 0
+kjk_move_tick = 0
+
+[view_wasm]
+module = "force_telekinesis_view.wasm"
+priority = 0
+components = ["force-telekinesis-tsl:tk"]
+targets = ["force-telekinesis-tsl"]
+notices = ["force-telekinesis-tsl"]

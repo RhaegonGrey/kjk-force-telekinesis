@@ -1,0 +1,20 @@
+[workspace]
+
+[package]
+name = "force_telekinesis_view"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+mod_abi = { git = "https://github.com/kjk-engine/kjk", tag = "v0.26.0" }
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

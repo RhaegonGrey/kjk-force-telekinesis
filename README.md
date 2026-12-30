@@ -1,6 +1,6 @@
 # Force Telekinesis
 
-A mod for [kjk](https://github.com/kjk-engine/kjk) and KOTOR 1. Lift enemies
+A mod for [kjk](https://github.com/kjk-engine/kjk), for KOTOR 1 and KOTOR 2. Lift enemies
 with the Force, carry them in front of you, and throw them.
 
 ![A Jedi on Tatooine holds an enemy in the air with Telekinesis](docs/telekinesis.jpg)
@@ -19,12 +19,15 @@ shockwave.
 
 ## Install
 
-You need kjk with KOTOR 1 set up in it. The mod was made and tested with kjk 0.26.0.
+You need kjk with the game set up in it. The mod was made and tested with kjk 0.26.0.
+Each game has its own file, and you can install both. Get them from the
+[newest release](https://github.com/RhaegonGrey/kjk-force-telekinesis/releases/latest),
+and do not unpack them.
 
-1. Download `force-telekinesis-0.3.1.zip` from the
-   [newest release](https://github.com/RhaegonGrey/kjk-force-telekinesis/releases/latest).
-   Do not unpack it.
-2. Close the game, and add the file on the mods page of the kjk launcher.
+### KOTOR 1
+
+1. Download `force-telekinesis-0.3.1.zip`.
+2. Close the game, and add the file to KOTOR 1 on the mods page of the kjk launcher.
    Or use the command line:
 
    ```sh
@@ -34,11 +37,27 @@ You need kjk with KOTOR 1 set up in it. The mod was made and tested with kjk 0.2
 3. Check that the mod is turned on in your KOTOR 1 profile
    (`kjk mod list --game k1`), and start the game.
 
-The ZIP file from **Code**, **Download ZIP** works the same way. Do not pack the mod
-as a `.kjkmod` file: kjk 0.26.0 cannot start the mod from one.
+### KOTOR 2
 
-To update, add the newer file in the same way. It replaces the old version.
-To turn the mod off, use the launcher or `kjk mod disable force-telekinesis`.
+1. Download `force-telekinesis-kotor2-0.3.1.zip`.
+2. Close the game, and add the file to KOTOR 2 on the mods page of the kjk launcher.
+   Or use the command line:
+
+   ```sh
+   kjk mod add --game tsl path/to/force-telekinesis-kotor2-0.3.1.zip
+   ```
+
+3. Check that the mod is turned on in your KOTOR 2 profile
+   (`kjk mod list --game tsl`), and start the game.
+
+### Update or turn off
+
+To update, add the newer file in the same way. It replaces the old version. To turn
+the mod off, use the launcher, or `kjk mod disable force-telekinesis --game k1` and
+`kjk mod disable force-telekinesis-tsl --game tsl`.
+
+The ZIP file from **Code**, **Download ZIP** has only the KOTOR 1 version. Do not pack
+the mod as a `.kjkmod` file: kjk 0.26.0 cannot start the mod from one.
 
 ## How it works
 
@@ -101,4 +120,4 @@ grip, and falls down or stays on its feet.
 
 The built modules are in the repository. After a change of the code,
 `kjk mod build .` builds both again. It needs Rust. The numbers for the balance
-are at the top of `wasm/src/lib.rs`.
+are at the top of `wasm/src/lib.rs`. The KOTOR 2 version is in the folder `kotor2`.
