@@ -3,14 +3,16 @@
 A mod for [kjk](https://github.com/kjk-engine/kjk) and KOTOR 1. Lift enemies
 with the Force, carry them in front of you, and throw them.
 
+![A Jedi on Tatooine holds an enemy in the air with Telekinesis](docs/telekinesis.jpg)
+
 Telekinesis is a Force power like the others, with three ranks. Pick it at a
 level-up and use it from the action bar or the power wheel.
 
 | Rank | From level | Force points | Lifts | Grip damage |
 |---|---|---|---|---|
 | Telekinesis | 6 | 20, then 8 per second | 1 enemy | none |
-| Improved Telekinesis | 12 | 30, then 10 per second | up to 2 | your level |
-| Master Telekinesis | 18 | 40, then 12 per second | up to 3 | 1.5 times your level |
+| Improved Telekinesis | 12 | 30, then 10 per second | up to 2 | 0.75 times your level |
+| Master Telekinesis | 18 | 40, then 12 per second | up to 3 | 1.25 times your level |
 
 Each rank needs the one before it. A slam with Master Telekinesis also makes a
 shockwave.
@@ -19,14 +21,14 @@ shockwave.
 
 You need kjk with KOTOR 1 set up in it. The mod was made and tested with kjk 0.26.0.
 
-1. Download `force-telekinesis-0.3.0.zip` from the
+1. Download `force-telekinesis-0.3.1.zip` from the
    [newest release](https://github.com/RhaegonGrey/kjk-force-telekinesis/releases/latest).
    Do not unpack it.
 2. Close the game, and add the file on the mods page of the kjk launcher.
    Or use the command line:
 
    ```sh
-   kjk mod add --game k1 path/to/force-telekinesis-0.3.0.zip
+   kjk mod add --game k1 path/to/force-telekinesis-0.3.1.zip
    ```
 
 3. Check that the mod is turned on in your KOTOR 1 profile
@@ -38,15 +40,30 @@ as a `.kjkmod` file: kjk 0.26.0 cannot start the mod from one.
 To update, add the newer file in the same way. It replaces the old version.
 To turn the mod off, use the launcher or `kjk mod disable force-telekinesis`.
 
-## Use
+## How it works
 
-- Look at an enemy and use the power to lift it. Improved and Master
-  Telekinesis also take enemies within 5 meters of the first.
-- Turn to carry them. You can hold them for 4 seconds at most.
-- Attack while they are in the air to throw them where you look. An attack that
-  began before the lift does not throw.
-- Look down (15 degrees or more) when you throw to slam them into the floor.
-- The bodies go limp at the impact. Enemies that live get up again.
+1. **Lift.** Look at an enemy and use the power. The game rolls whether the grip
+   works, and shows the chance on the screen ("Telekinesis (95%)" in the picture).
+   The less health the enemy has left, the better the chance. An enemy that
+   resists stays on its feet, and the Force points are spent.
+2. **Carry.** A lifted enemy hangs choking in front of you and cannot act. Turn to
+   carry it. You walk slower, and the hold takes Force points every second. It
+   ends after 4 seconds, when the points run out, or when you are stunned or
+   knocked down.
+3. **Throw.** Attack while the enemy is in the air to throw it where you look. An
+   attack that began before the lift does not throw. The harder it hits a wall or
+   the floor, the more damage it takes. Enemies close to the impact fall down and
+   are hurt too.
+4. **Slam.** Look down (15 degrees or more) when you attack to slam the enemy into
+   the floor.
+5. **Impact.** The body goes limp where it lands. An enemy that lives gets up again.
+
+The higher ranks add to this:
+
+- **Improved Telekinesis** also lifts a second enemy within 5 meters of the first,
+  and the grip hurts each enemy it lifts. You throw both at once.
+- **Master Telekinesis** lifts up to three. Its slam makes a shockwave that hurts
+  every other enemy within 6 meters, and each of them must resist or fall down.
 
 ## Balance
 
@@ -76,8 +93,8 @@ grip, and falls down or stays on its feet.
 - The game does not let a ragdoll hang in the air: it always falls. So a lifted
   enemy shows a choking pose, a thrown one tumbles, and the ragdoll starts at
   the impact.
-- The power chart shows Master Telekinesis in a row of its own, below the first
-  two ranks.
+- The first two ranks use two rows of `spells.2da` that the game left empty (39
+  and 5). Another mod that uses the same rows does not work with this one.
 - Not tested in co-op.
 
 ## Building

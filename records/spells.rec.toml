@@ -1,7 +1,12 @@
-# The power Telekinesis. The columns are copied from Force Push. It needs no
-# other power, so it has a row of its own in the power chart.
+# The power chart draws three ranks in one row only when the third names the
+# numbers of the other two, and `ref_row` can name only one row. New rows get
+# different numbers on different installs. So the first two ranks use rows of
+# the game's own table that it left empty: 39 and 5, the powers "Regeneration"
+# that were cut. No creature of the game has them.
+
+# The power Telekinesis (row 39). The columns are copied from Force Push.
 [[records]]
-record = "k1:2da/spells/FORCE_POWER_TELEKINESIS"
+record = "k1:2da/spells/FORCE_POWER_REGENERATION_XXX"
 
 [records.fields]
 name = "@force-telekinesis.name"
@@ -35,9 +40,9 @@ forbiditemmask = "0x0000"
 pips = "1"
 hostilesetting = "1"
 
-# It holds two enemies and hurts them.
+# Improved Telekinesis (row 5). It holds two enemies and hurts them.
 [[records]]
-record = "k1:2da/spells/FORCE_POWER_TELEKINESIS_IMPROVED"
+record = "k1:2da/spells/FORCE_POWER_REGNERATION_ADVANCED_XXX"
 
 [records.fields]
 name = "@force-telekinesis.name2"
@@ -45,7 +50,7 @@ spelldesc = "@force-telekinesis.description2"
 forcepoints = "30"
 goodevil = "-"
 usertype = "1"
-prerequisites = { ref_row = "spells:FORCE_POWER_TELEKINESIS" }
+prerequisites = { ref_row = "spells:FORCE_POWER_REGENERATION_XXX" }
 guardian = "12"
 consular = "12"
 sentinel = "12"
@@ -82,10 +87,8 @@ spelldesc = "@force-telekinesis.description3"
 forcepoints = "40"
 goodevil = "-"
 usertype = "1"
-# The power chart would draw all three ranks in one row if this also named
-# Telekinesis, but `ref_row` can name only one row, and row numbers differ
-# between installs.
-prerequisites = { ref_row = "spells:FORCE_POWER_TELEKINESIS_IMPROVED" }
+# Telekinesis and Improved Telekinesis.
+prerequisites = "39_5"
 guardian = "18"
 consular = "18"
 sentinel = "18"

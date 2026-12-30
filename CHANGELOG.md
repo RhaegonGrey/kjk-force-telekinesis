@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1
+
+- Bodies stop close to where they land. A thrown body could slide on for
+  several meters.
+- Throws, slams and the shockwave do about a fifth less damage. The grip of
+  Improved Telekinesis does 0.75 times your level (was 1), and that of Master
+  Telekinesis 1.25 times (was 1.5).
+- The power chart shows Master Telekinesis in the third place of the row, after
+  Improved Telekinesis. The first two ranks have new row numbers for that, so a
+  character who learned them with 0.3.0 has to learn them again.
+
 ## 0.3.0
 
 - Improved Telekinesis lifts two enemies and damages them when it grips them.

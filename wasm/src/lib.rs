@@ -41,7 +41,7 @@ const DRAIN_FP_PER_S: [i32; 3] = [8, 10, 12];
 /// The most enemies that each rank holds.
 const MOST_HELD: [u32; 3] = [1, 2, 3];
 /// Damage of the grip itself, in percent of the user's level, by rank.
-const GRIP_DAMAGE: [i32; 3] = [0, 100, 150];
+const GRIP_DAMAGE: [i32; 3] = [0, 75, 125];
 /// The shockwave of a Master's slam: how far it reaches in metres, its damage
 /// as a part of the slam's, and the part of that left at its edge.
 const WAVE_M: f32 = 6.0;
@@ -69,7 +69,7 @@ const THROW_SPEED: [f32; 4] = [520.0, 580.0, 660.0, 740.0];
 /// the gravity of the drawn ragdoll, so that both fly the same way.
 const THROW_GRAVITY: f32 = 460.0;
 /// Damage per metre per second of speed lost in the impact, by rank.
-const DAMAGE_PER_MPS: [f32; 4] = [0.75, 0.9, 1.15, 1.4];
+const DAMAGE_PER_MPS: [f32; 4] = [0.6, 0.7, 0.9, 1.1];
 /// Impacts slower than this do no damage, in units per second.
 const SOFT_IMPACT: f32 = 200.0;
 /// A thrown body also hits hostile characters this close, in metres.
@@ -98,11 +98,14 @@ const DOWN_MS: u64 = 1500;
 
 /// How much of its speed a body keeps along the floor when it lands, and how
 /// much of it throws the body back from a wall.
-const SKID: f32 = 0.3;
-const REBOUND: f32 = 0.2;
-/// The fastest skid, in units per second, and how long it lasts.
-const MOST_SKID: f32 = 190.0;
-const SKID_MS: f32 = 300.0;
+const SKID: f32 = 0.2;
+const REBOUND: f32 = 0.45;
+/// The fastest of both, in units per second, and how long they last. The way
+/// back from a wall has to be about 30 cm: a ragdoll that starts with a limb
+/// inside the wall is flung away by it.
+const MOST_SKID: f32 = 100.0;
+const MOST_REBOUND: f32 = 260.0;
+const SKID_MS: f32 = 100.0;
 
 const UNITS_PER_M: f32 = 39.37;
 
@@ -170,8 +173,17 @@ const SLIDES: u8 = 8;
 const ON_TOP: f32 = 30.0;
 const SLIDE_SPEED: f32 = 120.0;
 const SLIDE_MS: u32 = 700;
+/// The push that makes a body limp comes this long after the impact. The game
+/// starts a ragdoll with the speed at which the body is drawn, which is still
+/// that of the flight for a moment, and the ragdoll would slide on for metres.
+const REST_MS: u32 = 130;
+/// Row flag of a body after an impact: it lies on the floor. A ragdoll that
+/// starts just above the floor is flung up by it, so the push waits for this,
+/// but not longer than `FALL_MS`.
+const DOWN: u8 = 2;
+const FALL_MS: u32 = 450;
 /// A body that waits longer for its push does without.
-const LIMP_MS: u32 = 300;
+const LIMP_MS: u32 = 700;
 /// The damage follows the push this much later.
 const HURT_MS: u32 = 90;
 
@@ -623,14 +635,18 @@ pub extern "C" fn kjk_on_action(i: *const u8, il: u32, o: *mut u8, ol: u32) -> i
                     if r.age(now) as f32 >= r.pitch + HURT_MS as f32 {
                         impact(body, r);
                     }
-                } else if ctx.target == body || r.age(now) > LIMP_MS {
+                } else if r.age(now) > LIMP_MS
+                    || ctx.target == body
+                        && r.age(now) >= REST_MS
+                        && (r.flags & DOWN != 0 || r.age(now) > FALL_MS)
+                {
                     r.flags |= LIMP;
                     r.pitch = r.age(now) as f32;
                     sim::set_row(body, &r);
                     if ctx.target == body {
                         call.out_mut().push(EffectCmd::new(CmdKind::Push, body));
                     }
-                } else if !waits(ctx.target, ctx.actor) {
+                } else if ctx.target != body && !waits(ctx.target, ctx.actor) {
                     aim_at(ctx.actor, body);
                 }
             }
@@ -924,9 +940,12 @@ pub extern "C" fn kjk_move_tick(i: *const u8, il: u32, o: *mut u8, ol: u32) -> i
                 r.flags &= WAVE | QUIET;
                 r.val = speed.min(2000.0) as u16;
                 r.since = now;
-                let keep = if stopped { -REBOUND } else { SKID };
-                let level = length([r.vec[0], r.vec[1], 0.0]);
-                let keep = if level * SKID > MOST_SKID { keep * MOST_SKID / (level * SKID) } else { keep };
+                let level = length([r.vec[0], r.vec[1], 0.0]).max(1.0);
+                let keep = if stopped {
+                    -REBOUND.min(MOST_REBOUND / level)
+                } else {
+                    SKID.min(MOST_SKID / level)
+                };
                 r.vec = [r.vec[0] * keep, r.vec[1] * keep, 0.0];
                 out.impulse = sub(r.vec, ctx.velocity);
             } else {
@@ -949,6 +968,15 @@ pub extern "C" fn kjk_move_tick(i: *const u8, il: u32, o: *mut u8, ol: u32) -> i
                 r.vec[1] * left - ctx.velocity[1],
                 (-ctx.velocity[2]).min(0.0),
             ];
+            // The knockdown's own pose reaches into the floor, which would
+            // fling the ragdoll up.
+            if r.flags & LIMP == 0 {
+                out.set_legs_anim(ANIM_CHOKE).set_torso_anim(ANIM_CHOKE);
+            }
+            if ctx.is_grounded() && r.flags & DOWN == 0 {
+                r.flags |= DOWN;
+                call.write_comp(0, &r.bytes());
+            }
         }
         _ => {}
     }

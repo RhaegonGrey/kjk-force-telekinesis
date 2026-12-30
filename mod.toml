@@ -1,7 +1,7 @@
 [mod]
 id = "force-telekinesis"
 name = "Force Telekinesis"
-version = "0.3.0"
+version = "0.3.1"
 game = "k1"
 engine_api = "0.3"
 description = "Adds the Force power Telekinesis in three ranks. Lift up to three enemies, carry them in front of you and attack to throw them. The more health the enemy has left, the less likely the grip is to work."
@@ -52,8 +52,8 @@ rows = [
     "spells.FORCE_POWER_FORCE_PUSH",
     "spells.FORCE_POWER_FORCE_WHIRLWIND",
     "spells.FORCE_POWER_FORCE_WAVE",
-    "spells.FORCE_POWER_TELEKINESIS",
-    "spells.FORCE_POWER_TELEKINESIS_IMPROVED",
+    "spells.FORCE_POWER_REGENERATION_XXX",
+    "spells.FORCE_POWER_REGNERATION_ADVANCED_XXX",
     "spells.FORCE_POWER_TELEKINESIS_MASTER",
 ]
 

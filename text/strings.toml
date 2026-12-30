@@ -12,7 +12,7 @@ description2 = """Universal Power
 Prerequisites:
 Character Level 12, Telekinesis
 
-This power lifts up to two enemies that stand within 5 meters of each other. The grip crushes each enemy it lifts for damage equal to the user's level. Attack to throw both of them where you look.
+This power lifts up to two enemies that stand within 5 meters of each other. The grip crushes each enemy it lifts for damage equal to three quarters of the user's level. Attack to throw both of them where you look.
 
 Each enemy resists on its own: the more vitality it has left, the more likely it is to resist. Otherwise this power works like Telekinesis."""
 name3 = "Master Telekinesis"
@@ -20,6 +20,6 @@ description3 = """Universal Power
 Prerequisites:
 Character Level 18, Improved Telekinesis
 
-This power lifts up to three enemies that stand within 5 meters of each other. The grip crushes each enemy it lifts for damage equal to one and a half times the user's level.
+This power lifts up to three enemies that stand within 5 meters of each other. The grip crushes each enemy it lifts for damage equal to one and a quarter times the user's level.
 
 Look down and attack to slam them into the floor. The slam makes a shockwave that damages all enemies within 6 meters. Each of them must also resist, with the same chance as against the grip, or fall to the ground. Otherwise this power works like Improved Telekinesis."""
